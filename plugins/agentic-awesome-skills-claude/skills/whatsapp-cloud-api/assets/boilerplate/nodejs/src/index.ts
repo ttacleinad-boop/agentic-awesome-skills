@@ -1,4 +1,5 @@
 import express from 'express';
+import helmet from 'helmet';
 import dotenv from 'dotenv';
 import { WhatsAppClient } from './whatsapp-client';
 import { TemplateManager } from './template-manager';
@@ -32,6 +33,7 @@ const templates = new TemplateManager(config);
 // === Express Setup ===
 
 const app = express();
+app.use(helmet());
 app.disable('x-powered-by');
 const PORT = process.env.PORT || 3000;
 
