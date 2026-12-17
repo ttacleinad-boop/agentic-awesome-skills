@@ -1,5 +1,6 @@
 import { Telegraf } from 'telegraf';
 import express from 'express';
+import crypto from 'node:crypto';
 
 export class TelegramBotClient {
   public bot: Telegraf;
@@ -24,7 +25,12 @@ export class TelegramBotClient {
 
     app.post('/webhook', async (req, res, next) => {
       const headerSecret = req.headers['x-telegram-bot-api-secret-token'];
-      if (headerSecret !== secret) {
+      if (!headerSecret || typeof headerSecret !== 'string') {
+        return res.sendStatus(403);
+      }
+      const actual = crypto.createHash('sha256').update(headerSecret).digest();
+      const expected = crypto.createHash('sha256').update(secret).digest();
+      if (!crypto.timingSafeEqual(actual, expected)) {
         return res.sendStatus(403);
       }
 
