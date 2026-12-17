@@ -1,5 +1,6 @@
 import { Telegraf } from 'telegraf';
 import express from 'express';
+import helmet from 'helmet';
 
 export class TelegramBotClient {
   public bot: Telegraf;
@@ -19,6 +20,7 @@ export class TelegramBotClient {
       throw new Error('WEBHOOK_SECRET must contain 32-256 random letters, digits, underscores, or hyphens');
     }
     const app = express();
+    app.use(helmet());
     app.disable('x-powered-by');
     app.use(express.json());
 
